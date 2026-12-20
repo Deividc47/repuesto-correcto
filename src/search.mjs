@@ -1,25 +1,10 @@
+import { normalizeTerms } from './lexicon.mjs'
 import { filter, miss, clean } from './filter.mjs'
 export const methods = ['palabras', 'sinonimos', 'hibrido']
 export const settings = { lex: 0.45, minCos: 0.84 }
-const aliases = new Map(
-  Object.entries({
-    oval: 'ovalado',
-    agarradera: 'asa',
-    cilindrico: 'cilindro',
-    azulado: 'azul',
-    borne: 'terminal',
-    mural: 'pared',
-    rojo: 'roja',
-    costado: 'lateral',
-  }),
-)
 function words(s, method) {
-  return new Set(
-    clean(s)
-      .split(' ')
-      .filter(Boolean)
-      .map((w) => (method === 'palabras' ? w : (aliases.get(w) ?? w))),
-  )
+  const text = clean(s)
+  return new Set(method === 'palabras' ? text.split(' ').filter(Boolean) : normalizeTerms(text))
 }
 function cosine(a, b) {
   if (!a.length || a.length !== b.length || ![...a, ...b].every(Number.isFinite))
