@@ -43,3 +43,17 @@ test('una referencia no permite omitir un descriptor y el texto no incluye medid
   )
   assert.deepEqual(text, ['query: ovalado', 'passage: ovalado'])
 })
+
+test('las negaciones explícitas no se convierten en una recomendación semántica', async () => {
+  for (const method of ['palabras', 'sinonimos', 'hibrido']) {
+    for (const query of [
+      '35 µF 440 V no ovalado',
+      '35 µF 440 V sin forma ovalada',
+      'no RC-0001',
+      '35 uF 440 V excepto ovalado',
+    ]) {
+      const out = await search(rows, query, method, async () => [1, 0])
+      assert.deepEqual(out.items, [], query + ' / ' + method)
+    }
+  }
+})

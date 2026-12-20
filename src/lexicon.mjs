@@ -26,7 +26,6 @@ export function normalizeTerms(text) {
   const terms = text
     .replace(/\b(?:ve|ven|ver) (?:lo )?(?:dentro|adentro|interior)\b/g, 'transparente')
     .replace(/\b(?:pega|adhiere) (?:a )?(?:metal|hierro|nevera)\b/g, 'magnetica')
-    .replace(/\b(?:sin|no(?: tiene| trae| es)?) [a-z]+\b/g, ' ')
     .split(' ')
     .filter(Boolean)
     .map((word) => aliases.get(word) ?? word)

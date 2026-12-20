@@ -51,3 +51,11 @@ test('una cifra aislada, un rango o una unidad ajena no se reinterpretan', () =>
 test('el descriptor de color no se interpreta como una unidad', () => {
   assert.equal(filter(rows, 'capacitor de 35 440 V caja roja').text, 'caja roja')
 })
+
+test('un código con etiqueta se interpreta como referencia completa', () => {
+  for (const query of ['Código RC-0001', 'Referencia RC-0001', 'SKU RC-0001']) {
+    const r = filter(rows, query)
+    assert.equal(r.state, 'candidatos', query)
+    assert.equal(r.items[0].sku, 'RC-0001')
+  }
+})

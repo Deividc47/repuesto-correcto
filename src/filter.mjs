@@ -29,6 +29,9 @@ export function filter(rows, query) {
     return ask('Precisa una sola referencia, capacidad en µF y voltaje en V')
   if (!sku && !uf) return ask('¿Qué capacidad en µF indica la etiqueta?')
   if (!sku && !v) return ask('¿Qué voltaje en V indica la etiqueta?')
+  if (/\b(?:sin|no|excepto|menos)\b/.test(s))
+    return miss('La búsqueda no admite exclusiones. Indica las características que necesitas.')
+  if (sku) s = s.replace(/\b(?:c[oó]digo|sku|referencia|ref)\b/g, ' ')
   const items = rows.filter(
     (r) =>
       (!sku || sku === r.sku) &&
