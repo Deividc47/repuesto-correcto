@@ -1,0 +1,101 @@
+sku,descripcion,capacidad_uf,voltaje_v
+RC-0001,Capacitor simple cuerpo ovalado,35,440
+RC-0002,Capacitor doble cuerpo ovalado,35+5,440
+RC-0003,Capacitor simple cuerpo ovalado,35,370
+RC-0004,Capacitor doble cuerpo ovalado,35+5,370
+RC-0005,Capacitor simple cuerpo ovalado,40,440
+RC-0006,Capacitor doble cuerpo ovalado,40+5,440
+RC-0007,Capacitor simple cuerpo ovalado,45,370
+RC-0008,Capacitor doble cuerpo ovalado,45+5,370
+RC-0009,Capacitor simple cuerpo ovalado,50,440
+RC-0010,Capacitor doble cuerpo ovalado,50+5,440
+RC-0011,Capacitor simple cilindro azul,35,440
+RC-0012,Capacitor doble cilindro azul,35+5,440
+RC-0013,Capacitor simple cilindro azul,35,370
+RC-0014,Capacitor doble cilindro azul,35+5,370
+RC-0015,Capacitor simple cilindro azul,40,440
+RC-0016,Capacitor doble cilindro azul,40+5,440
+RC-0017,Capacitor simple cilindro azul,45,370
+RC-0018,Capacitor doble cilindro azul,45+5,370
+RC-0019,Capacitor simple cilindro azul,50,440
+RC-0020,Capacitor doble cilindro azul,50+5,440
+RC-0021,Capacitor simple caja cuadrada,35,440
+RC-0022,Capacitor doble caja cuadrada,35+5,440
+RC-0023,Capacitor simple caja cuadrada,35,370
+RC-0024,Capacitor doble caja cuadrada,35+5,370
+RC-0025,Capacitor simple caja cuadrada,40,440
+RC-0026,Capacitor doble caja cuadrada,40+5,440
+RC-0027,Capacitor simple caja cuadrada,45,370
+RC-0028,Capacitor doble caja cuadrada,45+5,370
+RC-0029,Capacitor simple caja cuadrada,50,440
+RC-0030,Capacitor doble caja cuadrada,50+5,440
+RC-0031,Capacitor simple cubierta roja,35,440
+RC-0032,Capacitor doble cubierta roja,35+5,440
+RC-0033,Capacitor simple cubierta roja,35,370
+RC-0034,Capacitor doble cubierta roja,35+5,370
+RC-0035,Capacitor simple cubierta roja,40,440
+RC-0036,Capacitor doble cubierta roja,40+5,440
+RC-0037,Capacitor simple cubierta roja,45,370
+RC-0038,Capacitor doble cubierta roja,45+5,370
+RC-0039,Capacitor simple cubierta roja,50,440
+RC-0040,Capacitor doble cubierta roja,50+5,440
+RC-0041,Capacitor simple base magnética,35,440
+RC-0042,Capacitor doble base magnética,35+5,440
+RC-0043,Capacitor simple base magnética,35,370
+RC-0044,Capacitor doble base magnética,35+5,370
+RC-0045,Capacitor simple base magnética,40,440
+RC-0046,Capacitor doble base magnética,40+5,440
+RC-0047,Capacitor simple base magnética,45,370
+RC-0048,Capacitor doble base magnética,45+5,370
+RC-0049,Capacitor simple base magnética,50,440
+RC-0050,Capacitor doble base magnética,50+5,440
+RC-0051,Capacitor simple conector lateral,35,440
+RC-0052,Capacitor doble conector lateral,35+5,440
+RC-0053,Capacitor simple conector lateral,35,370
+RC-0054,Capacitor doble conector lateral,35+5,370
+RC-0055,Capacitor simple conector lateral,40,440
+RC-0056,Capacitor doble conector lateral,40+5,440
+RC-0057,Capacitor simple conector lateral,45,370
+RC-0058,Capacitor doble conector lateral,45+5,370
+RC-0059,Capacitor simple conector lateral,50,440
+RC-0060,Capacitor doble conector lateral,50+5,440
+RC-0061,Capacitor simple envoltura transparente,35,440
+RC-0062,Capacitor doble envoltura transparente,35+5,440
+RC-0063,Capacitor simple envoltura transparente,35,370
+RC-0064,Capacitor doble envoltura transparente,35+5,370
+RC-0065,Capacitor simple envoltura transparente,40,440
+RC-0066,Capacitor doble envoltura transparente,40+5,440
+RC-0067,Capacitor simple envoltura transparente,45,370
+RC-0068,Capacitor doble envoltura transparente,45+5,370
+RC-0069,Capacitor simple envoltura transparente,50,440
+RC-0070,Capacitor doble envoltura transparente,50+5,440
+RC-0071,Capacitor simple soporte de pared,35,440
+RC-0072,Capacitor doble soporte de pared,35+5,440
+RC-0073,Capacitor simple soporte de pared,35,370
+RC-0074,Capacitor doble soporte de pared,35+5,370
+RC-0075,Capacitor simple soporte de pared,40,440
+RC-0076,Capacitor doble soporte de pared,40+5,440
+RC-0077,Capacitor simple soporte de pared,45,370
+RC-0078,Capacitor doble soporte de pared,45+5,370
+RC-0079,Capacitor simple soporte de pared,50,440
+RC-0080,Capacitor doble soporte de pared,50+5,440
+RC-0081,Capacitor simple terminal superior,35,440
+RC-0082,Capacitor doble terminal superior,35+5,440
+RC-0083,Capacitor simple terminal superior,35,370
+RC-0084,Capacitor doble terminal superior,35+5,370
+RC-0085,Capacitor simple terminal superior,40,440
+RC-0086,Capacitor doble terminal superior,40+5,440
+RC-0087,Capacitor simple terminal superior,45,370
+RC-0088,Capacitor doble terminal superior,45+5,370
+RC-0089,Capacitor simple terminal superior,50,440
+RC-0090,Capacitor doble terminal superior,50+5,440
+RC-0091,Capacitor simple asa de transporte,35,440
+RC-0092,Capacitor doble asa de transporte,35+5,440
+RC-0093,Capacitor simple asa de transporte,35,370
+RC-0094,Capacitor doble asa de transporte,35+5,370
+RC-0095,Capacitor simple asa de transporte,40,440
+RC-0096,Capacitor doble asa de transporte,40+5,440
+RC-0097,Capacitor simple asa de transporte,45,370
+RC-0098,Capacitor doble asa de transporte,45+5,370
+RC-0099,Capacitor simple asa de transporte,50,440
+RC-0100,Capacitor doble asa de transporte,50+5,440

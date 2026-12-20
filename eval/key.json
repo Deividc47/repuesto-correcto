@@ -1,0 +1,258 @@
+{
+  "Q01": {
+    "sku": "RC-0001",
+    "target": "RC-0001"
+  },
+  "Q02": {
+    "uf": "35",
+    "v": "440",
+    "target": "RC-0031"
+  },
+  "Q03": {
+    "uf": "35",
+    "v": "440",
+    "target": "RC-0061"
+  },
+  "Q04": {
+    "uf": "35",
+    "v": "440",
+    "target": "RC-0091"
+  },
+  "Q05": {
+    "uf": "35+5",
+    "v": "440",
+    "target": "RC-0012"
+  },
+  "Q06": {
+    "uf": "35+5",
+    "v": "440",
+    "target": "RC-0042"
+  },
+  "Q07": {
+    "uf": "35+5",
+    "v": "440",
+    "target": "RC-0072"
+  },
+  "Q08": {
+    "uf": "35+5",
+    "v": "440",
+    "target": "RC-0002"
+  },
+  "Q09": {
+    "uf": "35",
+    "v": "370",
+    "target": "RC-0023"
+  },
+  "Q10": {
+    "uf": "35",
+    "v": "370",
+    "target": "RC-0053"
+  },
+  "Q11": {
+    "uf": "35",
+    "v": "370",
+    "target": "RC-0083"
+  },
+  "Q12": {
+    "uf": "35",
+    "v": "370",
+    "target": "RC-0013"
+  },
+  "Q13": {
+    "sku": "RC-0034",
+    "target": "RC-0034"
+  },
+  "Q14": {
+    "uf": "35+5",
+    "v": "370",
+    "target": "RC-0064"
+  },
+  "Q15": {
+    "uf": "35+5",
+    "v": "370",
+    "target": "RC-0094"
+  },
+  "Q16": {
+    "uf": "35+5",
+    "v": "370",
+    "target": "RC-0024"
+  },
+  "Q17": {
+    "uf": "40",
+    "v": "440",
+    "target": "RC-0045"
+  },
+  "Q18": {
+    "uf": "40",
+    "v": "440",
+    "target": "RC-0075"
+  },
+  "Q19": {
+    "uf": "40",
+    "v": "440",
+    "target": "RC-0005"
+  },
+  "Q20": {
+    "uf": "40",
+    "v": "440",
+    "target": "RC-0035"
+  },
+  "Q21": {
+    "uf": "40+5",
+    "v": "440",
+    "target": "RC-0056"
+  },
+  "Q22": {
+    "uf": "40+5",
+    "v": "440",
+    "target": "RC-0086"
+  },
+  "Q23": {
+    "uf": "40+5",
+    "v": "440",
+    "target": "RC-0016"
+  },
+  "Q24": {
+    "uf": "40+5",
+    "v": "440",
+    "target": "RC-0046"
+  },
+  "Q25": {
+    "sku": "RC-0067",
+    "target": "RC-0067"
+  },
+  "Q26": {
+    "uf": "45",
+    "v": "370",
+    "target": "RC-0097"
+  },
+  "Q27": {
+    "uf": "45",
+    "v": "370",
+    "target": "RC-0027"
+  },
+  "Q28": {
+    "uf": "45",
+    "v": "370",
+    "target": "RC-0057"
+  },
+  "Q29": {
+    "uf": "45+5",
+    "v": "370",
+    "target": "RC-0078"
+  },
+  "Q30": {
+    "uf": "45+5",
+    "v": "370",
+    "target": "RC-0008"
+  },
+  "Q31": {
+    "uf": "45+5",
+    "v": "370",
+    "target": "RC-0038"
+  },
+  "Q32": {
+    "uf": "45+5",
+    "v": "370",
+    "target": "RC-0068"
+  },
+  "Q33": {
+    "uf": "50",
+    "v": "440",
+    "target": "RC-0089"
+  },
+  "Q34": {
+    "uf": "50",
+    "v": "440",
+    "target": "RC-0019"
+  },
+  "Q35": {
+    "uf": "50",
+    "v": "440",
+    "target": "RC-0049"
+  },
+  "Q36": {
+    "uf": "50",
+    "v": "440",
+    "target": "RC-0079"
+  },
+  "Q37": {
+    "sku": "RC-0100",
+    "target": "RC-0100"
+  },
+  "Q38": {
+    "uf": "50+5",
+    "v": "440",
+    "target": "RC-0030"
+  },
+  "Q39": {
+    "uf": "50+5",
+    "v": "440",
+    "target": "RC-0060"
+  },
+  "Q40": {
+    "uf": "50+5",
+    "v": "440",
+    "target": "RC-0090"
+  },
+  "Q41": {
+    "sku": "RC-0001",
+    "v": "220",
+    "target": null,
+    "reason": "voltaje distinto del código"
+  },
+  "Q42": {
+    "uf": "35",
+    "v": "220",
+    "target": null,
+    "reason": "par de medidas ausente"
+  },
+  "Q43": {
+    "sku": "RC-0002",
+    "v": "220",
+    "target": null,
+    "reason": "voltaje distinto del código"
+  },
+  "Q44": {
+    "uf": "35+5",
+    "v": "221",
+    "target": null,
+    "reason": "par de medidas ausente"
+  },
+  "Q45": {
+    "sku": "RC-0003",
+    "v": "220",
+    "target": null,
+    "reason": "voltaje distinto del código"
+  },
+  "Q46": {
+    "uf": "35",
+    "v": "222",
+    "target": null,
+    "reason": "par de medidas ausente"
+  },
+  "Q47": {
+    "sku": "RC-0004",
+    "v": "220",
+    "target": null,
+    "reason": "voltaje distinto del código"
+  },
+  "Q48": {
+    "uf": "35+5",
+    "v": "223",
+    "target": null,
+    "reason": "par de medidas ausente"
+  },
+  "Q49": {
+    "sku": "RC-0005",
+    "v": "220",
+    "target": null,
+    "reason": "voltaje distinto del código"
+  },
+  "Q50": {
+    "uf": "40",
+    "v": "224",
+    "target": null,
+    "reason": "par de medidas ausente"
+  }
+}
