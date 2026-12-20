@@ -19,7 +19,7 @@ export function filter(rows, query) {
     return ask('Revisa el formato numérico')
   const sku = take(/\b(rc-\d{4})\b/g)?.toUpperCase()
   const v = take(/\b([1-9]\d*)\s*v\b/g)
-  if (v) s = s.replace(/\ba\s+(?=#)/g, ' ')
+  if (v) s = s.replace(/uf\s+a\s+(?=#)/g, 'uf ')
   const tagged = take(/\b([1-9]\d*(?:\s*\+\s*[1-9]\d*)?)\s*uf\b/g)
   // Short form must end at a boundary or meet the already parsed voltage.
   // An arbitrary word or symbol after a bare value may be a different unit.
@@ -27,7 +27,7 @@ export function filter(rows, query) {
   const uf = tagged || bare
   const kind = take(/\b(simple|doble)\b/g)
   if (
-    /[ωΩ%°]|\b(?:[pnumkg]?(?:f|w|a|ah|h|hz|va|v|ohms?)|faradios?|voltios?|microfaradios?|vac|vdc|[mc]m|rpm|btu)\b/i.test(
+    /[ωΩ%°]|\b(?:[pnumkg]?(?:f|w|ah|h|hz|va|v|ohms?)|[pnumkg]a|faradios?|voltios?|microfaradios?|vac|vdc|[mc]m|rpm|btu)\b/i.test(
       s,
     )
   )

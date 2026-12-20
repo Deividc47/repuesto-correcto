@@ -85,3 +85,7 @@ test('el valor abreviado no acepta magnitudes distintas de µF', () => {
 test('admite la preposición entre dos medidas explícitas', () => {
   assert.equal(filter(rows, 'capacitor de 35 µF a 440 V').items[0]?.sku, 'RC-0001')
 })
+test('distingue amperios de preposiciones en el descriptor', () => {
+  assert.equal(filter(rows, 'capacitor de 35 A 440 V ovalado').state, 'aclarar')
+  assert.equal(filter(rows, '35 µF 440 V pintado a mano').text, 'pintado a mano')
+})
