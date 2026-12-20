@@ -24,3 +24,6 @@ test('una cifra aislada, un rango o una unidad ajena no se reinterpretan',()=>{
     assert.equal(filter(rows,q).state,'aclarar',q)
   }
 })
+test('el descriptor de color no se interpreta como una unidad',()=>{
+  assert.equal(filter(rows,'capacitor de 35 440 V caja roja').text,'caja roja')
+})

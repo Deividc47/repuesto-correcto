@@ -22,7 +22,7 @@ export function filter(rows,query) {
   const bare = take(/\bcapacitor\s+de\s+([1-9]\d*(?:\s*\+\s*[1-9]\d*)?)\b/g)
   const uf = tagged || bare
   const kind = take(/\b(simple|doble)\b/g)
-  if (bare && /\b(?:[a-z]{0,3}[fwah]|faradios?|voltios?|microfaradios?|ohm|kva)\b/i.test(s))
+  if (bare && /\b(?:[pnumkg]?(?:f|w|a|h|hz|va|v)|faradios?|voltios?|microfaradios?|ohm|kva)\b/i.test(s))
     return ask('Escribe la capacidad en µF y el voltaje en V')
   if (clash || (tagged && bare) || /[\d+]|(?:\b(?:rc|uf|mf|nf|v|kv|hz|w|a\/c)\b)/.test(s))
     return ask('Precisa una sola referencia, capacidad en µF y voltaje en V')
