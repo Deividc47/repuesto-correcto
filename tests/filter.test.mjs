@@ -18,3 +18,9 @@ test('sin inferir equivalencias', () => {
     'capacitor doble 35 uF 440 V']) assert.equal(run(s).state,'sin_coincidencias',s)
   assert.equal(filter(Array(4).fill(rows[0]),'35 uf 440 V').state,'aclarar')
 })
+test('una cifra aislada, un rango o una unidad ajena no se reinterpretan',()=>{
+  for(const q of ['capacitor de 35 440 V +5 µF','capacitor de 440 V 35',
+    'capacitor de 35 pF 440 V ovalado','capacitor de 35 F 440 V ovalado','−35 µF 440 V','35 µF >440 V','RC-0001-X','RC-0001/2','35 uF 440 V ±5','RC-0001 35.1 µF','capacitor de 35 kW 440 V']) {
+    assert.equal(filter(rows,q).state,'aclarar',q)
+  }
+})

@@ -11,3 +11,9 @@ test('importación íntegra', () => {
     head+row.replace('35 + 5','35.5'), head.replace('sku','id')+row,
     head+Array(101).fill(row).join('\n')]) assert.throws(()=>catalog(s))
 })
+test('límite por número de artículos únicos y cabecera inequívoca',()=>{
+  const data=Array.from({length:101},(_,i)=>row.replace('0001',String(i).padStart(4,'0')))
+  assert.equal(catalog(head+data.slice(0,100).join('\n')).length,100)
+  assert.throws(()=>catalog(head+data.join('\n')),/100/)
+  assert.throws(()=>catalog('"sku,descripcion",capacidad_uf,voltaje_v\n"RC-0001,azul",35,440'),/cabecera/)
+})

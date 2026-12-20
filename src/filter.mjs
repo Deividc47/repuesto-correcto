@@ -9,10 +9,11 @@ export function filter(rows,query) {
     s = s.replace(re,(_,part)=>{
       if (value) clash=true
       value=part.replace(/\s/g,'')
-      return ' '
+      return ' # '
     })
     return value
   }
+  if (/[#−±≈<>≤≥~]|\brc-\d{4}[-/_.]\w|\w[-/_.]rc-\d{4}\b/i.test(s)) return ask('Confirma el código y las medidas exactas')
   if (/[.,]\d|\d[.,]\d|[-/]\s*\d|\d\s*[-/]/.test(s.replace(/\brc-\d{4}\b/g,' ')))
     return ask('Revisa el formato numérico')
   const sku = take(/\b(rc-\d{4})\b/g)?.toUpperCase()
@@ -21,6 +22,8 @@ export function filter(rows,query) {
   const bare = take(/\bcapacitor\s+de\s+([1-9]\d*(?:\s*\+\s*[1-9]\d*)?)\b/g)
   const uf = tagged || bare
   const kind = take(/\b(simple|doble)\b/g)
+  if (bare && /\b(?:[a-z]{0,3}[fwah]|faradios?|voltios?|microfaradios?|ohm|kva)\b/i.test(s))
+    return ask('Escribe la capacidad en µF y el voltaje en V')
   if (clash || (tagged && bare) || /[\d+]|(?:\b(?:rc|uf|mf|nf|v|kv|hz|w|a\/c)\b)/.test(s))
     return ask('Precisa una sola referencia, capacidad en µF y voltaje en V')
   if (!sku && !uf) return ask('¿Qué capacidad en µF indica la etiqueta?')
@@ -29,13 +32,13 @@ export function filter(rows,query) {
     (!v || v===r.v) && (!kind || (kind==='doble')===r.uf.includes('+')))
   if (!items.length) return miss(sku?'Referencia ausente o incompatible con los datos':'Sin esas medidas')
   const text = clean(s)
-  if (sku) return {state:'candidatos',reason:'Código exacto. Verifica la descripción',items}
+  if (sku && !text) return {state:'candidatos',reason:'Código exacto. Verifica la descripción',items}
   if (text) return {state:'ordenar',text,items}
   if (items.length>3) return ask('¿Qué forma, color o detalle distingue la pieza?')
   return {state:'candidatos',reason:'Coincidencia de medidas',items}
 }
 export function clean(s) {
-  return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
+  return s.toLowerCase().replace(/[µμ]/g,'u').replace(/\brc-\d{4}\b|\b\d+(?:\s*\+\s*\d+)?\s*(?:uf|v)\b/g,' ').normalize('NFD').replace(/\p{M}/gu,'')
     .replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w &&
       !/^(capacitor|simple|doble|necesito|quiero|dame|el|la|de|del|un|una|para|con|en|que|se|al|por|y)$/.test(w))
     .join(' ')

@@ -18,3 +18,11 @@ test('la similitud no rescata una fila incompatible', async()=>{
   assert.equal(calls.length,count)
   await assert.rejects(search(rows,q,'hibrido',async()=>[NaN]))
 })
+test('una referencia no permite omitir un descriptor y el texto no incluye medidas',async()=>{
+  const r=await search(rows,'RC-0001 cuaderno','palabras')
+  assert.equal(r.items.length,0)
+  const text=[]
+  await search([{...rows[0],desc:'RC-0004 Capacitor simple 35 µF 440 V ovalado'}],
+    'RC-0004 ovalado','hibrido',async s=>{text.push(s);return [1,0]})
+  assert.deepEqual(text,['query: ovalado','passage: ovalado'])
+})

@@ -1,7 +1,7 @@
 import { csv } from './read-csv.mjs'
 export function catalog(text) {
   const rows = csv(text.replace(/^\uFEFF/,''))
-  if (Object.keys(rows[0]).join() !== 'sku,descripcion,capacidad_uf,voltaje_v' ||
+  if (Object.keys(rows[0]).length!==4 || Object.keys(rows[0]).join() !== 'sku,descripcion,capacidad_uf,voltaje_v' ||
       rows.length > 100) throw Error('Revisa la cabecera y el máximo de 100 filas')
   const seen = new Set()
   return rows.map((r,i) => {
