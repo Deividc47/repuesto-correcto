@@ -19,11 +19,18 @@ export function filter(rows, query) {
     return ask('Revisa el formato numérico')
   const sku = take(/\b(rc-\d{4})\b/g)?.toUpperCase()
   const v = take(/\b([1-9]\d*)\s*v\b/g)
+  if (v) s = s.replace(/\ba\s+(?=#)/g, ' ')
   const tagged = take(/\b([1-9]\d*(?:\s*\+\s*[1-9]\d*)?)\s*uf\b/g)
-  const bare = take(/\bcapacitor\s+de\s+([1-9]\d*(?:\s*\+\s*[1-9]\d*)?)\b/g)
+  // Short form must end at a boundary or meet the already parsed voltage.
+  // An arbitrary word or symbol after a bare value may be a different unit.
+  const bare = take(/\bcapacitor\s+de\s+([1-9]\d*(?:\s*\+\s*[1-9]\d*)?)\b(?=\s*(?:$|#|[,.!?]\s*(?:#|$)))/g)
   const uf = tagged || bare
   const kind = take(/\b(simple|doble)\b/g)
-  if (bare && /\b(?:[pnumkg]?(?:f|w|a|h|hz|va|v)|faradios?|voltios?|microfaradios?|ohm|kva)\b/i.test(s))
+  if (
+    /[ωΩ%°]|\b(?:[pnumkg]?(?:f|w|a|ah|h|hz|va|v|ohms?)|faradios?|voltios?|microfaradios?|vac|vdc|[mc]m|rpm|btu)\b/i.test(
+      s,
+    )
+  )
     return ask('Escribe la capacidad en µF y el voltaje en V')
   if (clash || (tagged && bare) || /[\d+]|(?:\b(?:rc|uf|mf|nf|v|kv|hz|w|a\/c)\b)/.test(s))
     return ask('Precisa una sola referencia, capacidad en µF y voltaje en V')

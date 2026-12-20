@@ -59,3 +59,29 @@ test('un código con etiqueta se interpreta como referencia completa', () => {
     assert.equal(r.items[0].sku, 'RC-0001')
   }
 })
+
+test('el valor abreviado no acepta magnitudes distintas de µF', () => {
+  for (const unit of [
+    'VAC',
+    'mm',
+    'Ω',
+    '㎜',
+    'cm',
+    'mAh',
+    'VDC',
+    'kVA',
+    'bar',
+    '%',
+    'kΩ',
+    'kg',
+    'BTU',
+    'rpm',
+    '°C',
+  ]) {
+    const q = 'capacitor de 35 ' + unit + ' 440 V ovalado'
+    assert.equal(filter(rows, q).state, 'aclarar', q)
+  }
+})
+test('admite la preposición entre dos medidas explícitas', () => {
+  assert.equal(filter(rows, 'capacitor de 35 µF a 440 V').items[0]?.sku, 'RC-0001')
+})
