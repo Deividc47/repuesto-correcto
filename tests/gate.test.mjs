@@ -35,3 +35,35 @@ test('bloquea con la primera posición acertada', () => {
   assert.equal(check((s) => (s[100].items = [rows[1]])).code, 1)
   assert.equal(check((s) => Object.assign(s[32], { items: [rows[0]], state: 'candidatos' })).code, 1)
 })
+
+test('rechaza una entrada incompleta sin aprobar por omisión', () => {
+  for (const value of [
+    null,
+    undefined,
+    {},
+    { id: 'T0', method: 'palabras', items: [null], state: 'candidatos', ms: 0 },
+  ]) {
+    const sample = [...runs]
+    sample[0] = value
+    assert.equal(gate(rows, key, sample).code, 2)
+  }
+})
+test('identifica duplicados, filas ajenas y texto de evidencia alterado', () => {
+  for (const item of [rows[0], { ...rows[1], sku: 'X0' }, { ...rows[1], desc: 'otro' }]) {
+    const sample = structuredClone(runs)
+    sample[50].items.push(item)
+    assert.deepEqual(gate(rows, key, sample).critical, ['sinonimos/T0/2'])
+  }
+})
+test('distingue omisiones, latencia y costo sin aciertos', () => {
+  const sample = runs.map((x, i) => ({
+    ...x,
+    ms: (i % 50) + 1,
+    ...(i < 50 ? { items: [], state: 'sin_coincidencias' } : {}),
+  }))
+  const { stats } = gate(rows, key, sample)
+  assert.equal(stats.palabras.apiPerHitUSD, null)
+  assert.equal(stats.palabras.falseBlocks, 40)
+  assert.equal(stats.palabras.p50, 25)
+  assert.equal(stats.palabras.p95, 48)
+})

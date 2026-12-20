@@ -9,6 +9,7 @@ export function gate(rows, key, runs) {
     ids.some((id) => !key[id]) ||
     ids.filter((id) => key[id].target).length !== 40 ||
     runs.length !== 150 ||
+    runs.some((x) => !x || !methods.includes(x.method)) ||
     ids.some((id) => {
       const k = key[id]
       const eligible = rows.filter((r) => ['sku', 'uf', 'v'].every((p) => !k[p] || k[p] === r[p]))
@@ -30,6 +31,7 @@ export function gate(rows, key, runs) {
         !expected.has(id) ||
         seen.has(id) ||
         !Array.isArray(items) ||
+        items.some((item) => !item || typeof item !== 'object') ||
         !Number.isFinite(ms) ||
         ms < 0 ||
         !['aclarar', 'candidatos', 'sin_coincidencias'].includes(state)

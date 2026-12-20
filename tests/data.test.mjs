@@ -24,3 +24,12 @@ test('reserva independiente', () => {
     }
   }
 })
+
+test('los archivos congelados coinciden con el manifiesto', async () => {
+  const { createHash } = await import('node:crypto')
+  const paths = ['data/demo.csv', 'eval/questions.json', 'eval/key.json']
+  const lines = paths.map(
+    (path) => createHash('sha256').update(readFileSync(path)).digest('hex') + '  ' + path,
+  )
+  assert.equal(readFileSync('eval/manifest.sha256', 'utf8').trim(), lines.join('\n'))
+})
