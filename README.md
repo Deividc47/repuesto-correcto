@@ -1,36 +1,62 @@
 # Repuesto Correcto
 
-[English](README.en.md) · [Evaluación del piloto](docs/aceptacion.md) · [CSV de ejemplo](data/demo.csv) · [Vista móvil](docs/movil.png)
+[![GitHub Actions](https://github.com/Deividc47/repuesto-correcto/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/repuesto-correcto/actions/workflows/check.yml)
 
-Un vendedor recibe el pedido «dame el capacitor de 35». ¿De qué voltaje? ¿Simple o doble? Este buscador de mostrador consulta un CSV local y muestra hasta tres referencias con sus medidas, descripción original, motivo y número de registro. Si faltan datos, pide una aclaración.
+[English](README.en.md) · [Resultados](docs/aceptacion.md) · [Vista móvil](docs/movil.png) · [Catálogo de ejemplo](data/demo.csv)
 
-![Búsqueda local de un capacitor de 35 µF y 440 V con la referencia RC-0001](docs/mostrador.png)
+**Buscador local de repuestos para mostradores de climatización en República Dominicana.** Combina filtros de catálogo, vocabulario de mostrador y búsqueda semántica en español. Funciona sin conexión después de la instalación.
 
-## Probar en el equipo
+Un cliente pide «un capacitor de 35». El vendedor necesita saber el voltaje y distinguir un capacitor simple de **35 µF** de uno doble de **35+5 µF**. Repuesto Correcto pide el dato que falta y muestra hasta tres referencias con la descripción original, las medidas y el registro del CSV.
 
-Requiere Node.js 22.14+ y npm. La primera instalación descarga las dependencias y unos 144 MiB de archivos para E5. El modelo se guarda en `.models/` y se verifica por SHA-256. Las búsquedas funcionan sin conexión y sin claves de API.
+![El mostrador identifica RC-0001 en el registro 2 para una consulta de 35 µF, 440 V y cuerpo ovalado](docs/mostrador.png)
+
+## ¿Cuánto aportó la búsqueda semántica?
+
+Con el mismo catálogo de 100 artículos ficticios y las mismas 50 consultas, el híbrido recuperó **17 referencias más que las palabras solas y dos más que el diccionario**. Un acierto significa que el código esperado aparece entre los tres primeros candidatos.
+
+| Método | Aciertos en 40 consultas | Positivas sin resultados | Incompatibilidades bloqueadas |
+| --- | ---: | ---: | ---: |
+| Palabras | 20/40 (50 %) | 19 | 10/10 |
+| Sinónimos | 35/40 (87,5 %) | 5 | 10/10 |
+| **Híbrido con E5** | **37/40 (92,5 %)** | **2** | **10/10** |
+
+La [primera evaluación](docs/primera-medicion.md) obtuvo 31/40 y activó el bloqueo. Tras ampliar el vocabulario, repetimos las consultas sin cambiar las respuestas esperadas ni los umbrales. En la [prueba de regresión](docs/aceptacion.md), el híbrido se abstuvo dos veces y en otra consulta sugirió una pieza distinta con las mismas medidas. Falta medir el rendimiento con consultas nuevas de un distribuidor.
+
+## Probar el mostrador
+
+Con Node.js 22.14+ y npm, ejecuta lo siguiente en una terminal.
 
 ```sh
+git clone https://github.com/Deividc47/repuesto-correcto.git
+cd repuesto-correcto
 npm ci
 npm run model
 npm start
 ```
 
-Abrir [127.0.0.1:4320](http://127.0.0.1:4320). Para trabajar sin descargar E5, omitir `npm run model` y seleccionar **Palabras** o **Sinónimos**. Detener el servidor con Ctrl+C.
+Abre [127.0.0.1:4320](http://127.0.0.1:4320). La [preparación de E5](scripts/model.mjs) descarga unos 144 MiB una vez y comprueba cada archivo por SHA-256. Puedes omitir `npm run model` y seleccionar **Palabras** o **Sinónimos**. Ningún modo requiere claves de API.
 
-### Recorrido de mostrador
-
-| Consulta | Qué comprobar |
+| Escribe en el buscador | Qué comprobar |
 | --- | --- |
-| `capacitor de 35` | Pide el voltaje y retira las fichas anteriores |
-| `capacitor de 35 440 V ovalado` | RC-0001 · 35 µF · registro 2 |
-| `capacitor de 35 + 5 440 V ovalado` | RC-0002 · 35+5 µF · registro 3 |
-| `RC-0001 370 V` | Bloquea el conflicto de voltaje |
-| `35 µF 440 V oval` | Cambiar de método y volver a buscar para comparar el efecto de los sinónimos |
+| `capacitor de 35` | Pregunta por el voltaje y retira las fichas anteriores |
+| `capacitor de 35 440 V ovalado` | RC-0001, registro 2 |
+| `capacitor de 35 + 5 440 V ovalado` | RC-0002, registro 3. Desaparece RC-0001 |
+| `RC-0001 370 V` | Detecta el conflicto y deja la lista vacía |
+| `35 µF 440 V oval` | Cambia de método y vuelve a buscar para comparar «oval» con «ovalado» |
 
-## Cargar otro catálogo
+## Cómo funciona
 
-Archivo UTF-8 de hasta 64 KiB, entre 1 y 100 artículos, cabecera y orden exactos. Usar códigos únicos `RC-` seguidos por cuatro dígitos. Las medidas son enteros positivos. En la capacidad doble se conserva el orden de las cifras.
+1. **Validar el catálogo.** El [importador](src/catalog.mjs) conserva el número de registro y rechaza datos incompletos o referencias duplicadas.
+2. **Filtrar antes de ordenar.** Las [reglas de la consulta](src/filter.mjs) conservan el código, el voltaje y las capacidades dobles en su orden original. Una referencia exacta puede bastar por sí sola.
+3. **Comparar descripciones.** El [motor de búsqueda](src/search.mjs) calcula la similitud de Dice entre conjuntos de palabras. El segundo método normaliza expresiones como «imantado» y «con imán» mediante un [diccionario](src/lexicon.mjs).
+4. **Ordenar los candidatos.** El híbrido combina la señal léxica (45 %) y la similitud coseno (55 %). Sin palabras coincidentes exige un coseno mínimo de 0,84. [Transformers.js ejecuta E5 en CPU](src/model.mjs) y produce vectores normalizados de 384 dimensiones. Los empates se resuelven por código.
+
+**Por qué importa el orden.** Al retirar cifras y tipo, RC-0001 y RC-0002 tienen el mismo texto y un coseno de 1,0. El filtro distingue ambas piezas antes de que el modelo compare las descripciones. La compatibilidad con un equipo requiere verificación humana.
+
+<details>
+<summary><strong>Cargar otro CSV</strong></summary>
+
+Archivo UTF-8 de hasta 64 KiB con 1–100 artículos y la cabecera indicada. Usa códigos únicos `RC-` seguidos de cuatro dígitos y medidas enteras positivas.
 
 ```csv
 sku,descripcion,capacidad_uf,voltaje_v
@@ -38,17 +64,17 @@ RC-0001,Capacitor simple cuerpo ovalado,35,440
 RC-0002,Capacitor doble cuerpo ovalado,35+5,440
 ```
 
-El navegador entrega el archivo al proceso Node en la misma máquina. Las descripciones vectorizadas se conservan en memoria hasta cerrar el proceso o renovar la caché. El servidor no escribe consultas ni archivos de clientes en disco. El CSV incluido es ficticio.
+El navegador entrega el archivo al [servidor local](server.mjs) en el mismo equipo. El proceso conserva una caché limitada de vectores en memoria. No escribe las consultas ni los CSV de usuarios en disco.
 
-## Cómo decide
+</details>
 
-1. [Importación](src/catalog.mjs) y [filtros](src/filter.mjs) separan las cifras del texto. Los requisitos técnicos se comprueban antes de ordenar. La forma abreviada sin unidad se admite en «capacitor de 35». Un SKU completo puede identificar una fila por sí solo.
-2. [Búsqueda](src/search.mjs) compara conjuntos de palabras con el coeficiente Dice. El segundo método aplica un [léxico de mostrador](src/lexicon.mjs). El híbrido pondera esa señal al 45 % y el coseno de E5 al 55 %. Sin coincidencia léxica exige un coseno mínimo de 0,84.
-3. [Transformers.js y E5](src/model.mjs) producen vectores normalizados de 384 componentes en CPU. Se recorren las filas elegibles en memoria. El SKU resuelve empates. La similitud expresa cercanía de texto y puede fallar con lenguaje ambiguo.
+## Pruebas y control de cambios
 
-El piloto identifica filas. La decisión de compatibilidad corresponde a una persona. No valida equipos, disponibilidad ni precios. La siguiente prueba comercial requiere datos autorizados y medir el tiempo hasta encontrar la referencia correcta en mostrador.
+El [flujo de GitHub Actions](.github/workflows/check.yml) ejecuta pruebas de Node, la evaluación con E5 y recorridos de Chromium en escritorio y móvil. El [evaluador](src/gate.mjs) comprueba **cada posición** contra el catálogo y la clave. Una pieza incompatible en tercer lugar bloquea el cambio aunque el primer resultado sea correcto.
 
-## Verificar
+- El híbrido debe acertar en al menos 36 de 40 consultas y superar en cuatro aciertos netos a la búsqueda literal.
+- Cada método debe bloquear 10 de 10 incompatibilidades. Se admiten cero filas inventadas, alteradas, duplicadas o contradictorias.
+- `npm run check` devuelve `0` si cumple, `1` si falla y `2` si la evidencia es inválida. El detalle de las 150 respuestas queda en `runs/result.json`.
 
 ```sh
 npm test
@@ -59,8 +85,6 @@ npm run test:demo
 npm run check
 ```
 
-Las pruebas rápidas de Node y Chromium funcionan sin el modelo. Los últimos tres comandos requieren `npm run model`. La demo automatizada comprueba el modelo real en 1360 y 390 px, la sustitución del CSV y la ausencia de solicitudes externas del navegador. Las capturas se guardan en `runs/`.
+Las tres últimas pruebas requieren el modelo preparado. Las capturas de la demo se guardan en `runs/`.
 
-El [evaluador](src/gate.mjs) contrasta **cada posición** con el catálogo y la clave. Exige al híbrido al menos 36 aciertos entre los tres primeros en 40 positivas y cuatro aciertos netos más que palabras. Los tres métodos deben bloquear 10/10 incompatibilidades con cero filas contradictorias. El código de salida es `0` si cumple, `1` si falla y `2` si la evidencia es inválida. El informe local se reproduce en `runs/result.json` y `runs/repeticion.md`.
-
-[Diseño](docs/superpowers/specs/2026-12-20-repuesto-correcto-design.md) · [Plan y tareas](docs/superpowers/plans/2026-12-20-repuesto-correcto.md) · [Procedencia](docs/origen.md) · [Primera medición](docs/primera-medicion.md)
+[Diseño](docs/superpowers/specs/2026-12-20-repuesto-correcto-design.md) · [Plan de trabajo](docs/superpowers/plans/2026-12-20-repuesto-correcto.md) · [Componentes reutilizados y modelo](docs/origen.md)

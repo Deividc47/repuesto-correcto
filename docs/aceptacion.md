@@ -34,4 +34,4 @@ Las 50 consultas se ejecutaron con cada método. El p50 y el p95 corresponden a 
 - E5 generó 384 componentes con las descargas deshabilitadas. La preparación validó los archivos y ejecutó una inferencia real.
 - En Chromium, a 1360 y 390 px, la consulta incompleta pidió voltaje. Con 35 µF apareció RC-0001 y con 35+5 µF apareció RC-0002. El código RC-0001 con 370 V produjo cero tarjetas. Se comprobó la carga local, el retorno al ejemplo y la invalidación de respuestas antiguas.
 - La copia limpia reinstaló las dependencias y descargó la misma revisión del modelo. Con el motor final las dos copias produjeron las mismas 150 respuestas, incluidos orden y puntuaciones. Se excluyó únicamente la duración al comparar.
-- La configuración de GitHub Actions solo contempla pruebas rápidas. La comprobación de aceptación se ejecutó en local. No se publicó el repositorio.
+- La tabla refleja la ejecución local. El [flujo de GitHub Actions](../.github/workflows/check.yml) repite la evaluación con E5 y las pruebas de navegador en Ubuntu.

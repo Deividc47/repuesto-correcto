@@ -1,16 +1,42 @@
-name: Pruebas rápidas
-on: [push, pull_request]
+name: Repuesto Correcto
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  checks:
+  validate:
+    name: Repuesto Correcto / Integridad
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: npm ci
-      - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:ui
+          package-manager-cache: false
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Probar reglas y comprobar la reserva
+        run: npm test
+      - name: Preparar E5 y verificar los archivos del modelo
+        run: npm run model
+      - name: Evaluar 150 respuestas y bloquear errores críticos
+        run: npm run check
+      - name: Resumen de la evaluación
+        if: always() && hashFiles('runs/repeticion.md') != ''
+        run: cat runs/repeticion.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comprobar inferencia sin red
+        run: npm run test:offline
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Probar el mostrador en escritorio y móvil
+        run: npm run test:ui && npm run test:demo

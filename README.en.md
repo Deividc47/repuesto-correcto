@@ -1,16 +1,32 @@
 # Repuesto Correcto
 
+[![GitHub Actions](https://github.com/Deividc47/repuesto-correcto/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/repuesto-correcto/actions/workflows/check.yml)
+
 [Español](README.md) · [Evaluation report](docs/aceptacion.md) · [Sample CSV](data/demo.csv) · [Mobile view](docs/movil.png)
 
 A parts counter assistant for Spanish-language capacitor searches. It checks the requested part number, capacitance and voltage first, then ranks up to three catalog rows. The interface shows the original description, source record and reason for each suggestion. Missing details trigger a clarification.
 
 ![Local search showing the source record for a 35 µF capacitor](docs/mostrador.png)
 
+## What did semantic search add?
+
+Each method searched 100 synthetic items using the same 40 positive queries and ten incompatible requests. A hit means the expected SKU appeared among the top three results.
+
+| Method | Top-three hits | Positives with no results | Incompatible requests blocked |
+| --- | ---: | ---: | ---: |
+| Keywords | 20/40 (50%) | 19 | 10/10 |
+| Synonyms | 35/40 (87.5%) | 5 | 10/10 |
+| **Hybrid with E5** | **37/40 (92.5%)** | **2** | **10/10** |
+
+The [first run](docs/primera-medicion.md) failed at 31/40. After expanding the dictionary, hybrid search recovered 17 more references than keywords and two more than synonyms. The [regression run](docs/aceptacion.md) reused the same queries. Hybrid search abstained twice and returned a different part with matching specifications once. Performance on fresh distributor queries remains unmeasured.
+
 ## Run locally
 
 Use Node.js 22.14+ and npm. First-time setup downloads dependencies and approximately 144 MiB of model files. Each file is verified against a pinned SHA-256 digest. Search runs locally without an API key.
 
 ```sh
+git clone https://github.com/Deividc47/repuesto-correcto.git
+cd repuesto-correcto
 npm ci
 npm run model
 npm start
@@ -38,6 +54,8 @@ Files go to the local Node process. It stores passage embeddings in a bounded me
 
 ## Retrieval and verification
 
+With numbers and type removed, RC-0001 and RC-0002 share the same descriptive text. Their cosine similarity is 1.0. The structured filter distinguishes 35 µF from 35+5 µF before E5 scores the remaining rows.
+
 All three methods use the same [constraints](src/filter.mjs). The baseline scores token sets with Dice similarity. The second method normalizes terms with a [local dictionary](src/lexicon.mjs). Hybrid retrieval combines that score (45%) with E5 cosine similarity (55%). With no lexical match, cosine must reach 0.84. The [model adapter](src/model.mjs) produces normalized 384-dimensional vectors on CPU. Scores are not probabilities.
 
 ```sh
@@ -50,6 +68,8 @@ npm run check
 ```
 
 The first two test suites run without the model. The last three commands require a prepared local E5 model. The browser walkthrough covers desktop, mobile, custom CSVs and stale or conflicting results.
+
+The [GitHub Actions workflow](.github/workflows/check.yml) runs the real E5 model, Node tests and Chromium checks on pull requests to main. An incompatible third candidate blocks the change even if the first candidate is correct.
 
 The [gate](src/gate.mjs) checks all positions. Hybrid search must recover at least 36/40 target SKUs in the top three and beat literal search by four hits. Each method must block all ten conflicts with zero critical errors. Exit codes are 0 for success, 1 for a failed target and 2 for invalid evidence. Inspect `runs/result.json` and `runs/repeticion.md`. These are synthetic regression tests. A distributor trial with fresh queries is needed to assess field performance.
 

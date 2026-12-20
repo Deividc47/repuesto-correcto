@@ -11,4 +11,4 @@ El catálogo, las consultas y la clave se generaron con [un script reproducible]
 
 El [modelo base multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) se usa mediante [su distribución ONNX de Xenova](https://huggingface.co/Xenova/multilingual-e5-small/commit/761b726dd34fb83930e26aab4e9ac3899aa1fa78). [Preparación local](../scripts/model.mjs) fija la revisión y verifica los cuatro archivos descargados. Transformers.js ejecuta la inferencia, con agrupación media y normalización. Los pesos quedan excluidos de Git.
 
-Los cuatro repositorios originales son independientes. Antes de una publicación, revisar atribuciones, licencias e historial.
+Proyectos relacionados de Deivid Castillo en GitHub — [Orbit API](https://github.com/Deividc47/orbit-api-tester), [Alcance Voz](https://github.com/Deividc47/alcance-voz), [Orbit Eval](https://github.com/Deividc47/orbit-eval) y [Pliego al Día](https://github.com/Deividc47/pliego-diff-rd).

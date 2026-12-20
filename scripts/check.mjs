@@ -86,6 +86,7 @@ async function main() {
       ' · Diferencia con sinónimos ' +
       deltaDict,
     '',
+    ...critical.map((position) => 'Error crítico (método/consulta/posición) · ' + position),
     'Ganancias frente a sinónimos ' +
       (gains.join(', ') || 'ninguna') +
       ' · Pérdidas ' +
