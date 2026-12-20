@@ -19,3 +19,5 @@ Ganancias frente a sinónimos Q10, Q11, Q14, Q15, Q38 · Pérdidas ninguna
 Coseno descriptivo RC-0001 frente a RC-0002 = 1.0000. Al quitar las medidas y el tipo, ambos textos quedan iguales. El filtro separa 35 de 35+5.
 
 Revisar fallos con datos nuevos.
+
+Se conserva esta medición inicial como evidencia del bloqueo por recuperación insuficiente. La [medición posterior](aceptacion.md) reutiliza las mismas 50 consultas como prueba de regresión.

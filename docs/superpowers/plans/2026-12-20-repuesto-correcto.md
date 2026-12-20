@@ -12,7 +12,7 @@
 
 [Diseño aprobado](../specs/2026-12-20-repuesto-correcto-design.md) · [Anexo técnico por tarea](2026-12-20-repuesto-correcto-anexo.md)
 
-**Entregable de esta etapa, 20 de diciembre de 2026.** Diseño y plan local. Las casillas abiertas corresponden a la implementación futura. Las cifras de calidad son objetivos. El piloto se concentra en capacitores simples y dobles, con códigos ficticios `RC-0001` a `RC-0100`. No incluye verificación de compatibilidad con equipos, recomendaciones de instalación, cotizaciones ni inventario.
+**Entregable de esta etapa, 20 de diciembre de 2026.** Piloto ejecutado en local. [Resultados y límites](../../aceptacion.md) · [Uso](../../../README.md). El anexo conserva el diseño inicial. El código incorpora la carga de E5 desde una ruta local explícita, el léxico ampliado y los controles de unidades. El piloto se concentra en capacitores simples y dobles, con códigos ficticios `RC-0001` a `RC-0100`. No incluye verificación de compatibilidad con equipos, recomendaciones de instalación, cotizaciones ni inventario.
 
 ## La demostración en 90 segundos
 
@@ -40,7 +40,7 @@ Orden recomendado de ejecución del 1 al 9. La tarea 8 puede abordarse después 
 
 ## Mapa de archivos y procedencia
 
-| Componentes futuros | Responsabilidad y precedente |
+| Componentes | Responsabilidad y precedente |
 | --- | --- |
 | `src/read-csv.mjs`, `src/catalog.mjs` | Copiar únicamente el lector de Orbit API en la revisión fijada. El adaptador exige el esquema del piloto y conserva número de registro |
 | `scripts/fixtures.mjs`, `data/demo.csv`, `eval/questions.json`, `eval/key.json`, `eval/manifest.sha256` | Generar, revisar y congelar ejemplos por separado. La interfaz solo tiene acceso al catálogo |
@@ -64,14 +64,14 @@ Trabajar desde la raíz de `repuesto-correcto`. Al iniciar la implementación us
 
 **Prueba** `tests/catalog.test.mjs` · [Prueba y código de la tarea 1](2026-12-20-repuesto-correcto-anexo.md#tarea-1)
 
-- [ ] Crear las carpetas con `mkdir -p src scripts data tests public eval docs`. Usar Node 22.14+ y revisar `git status --short` antes de iniciar.
-- [ ] Guardar la prueba del anexo en `tests/catalog.test.mjs`.
-- [ ] Ejecutar `node --test tests/catalog.test.mjs`. Debe fallar porque falta src/catalog.mjs.
-- [ ] Verificar el lector en el commit fijado de Orbit API y registrar el origen. Si el hash difiere, detener la copia y revisar la revisión.
-- [ ] Guardar el esquema y el adaptador del anexo. Probar el límite de filas y el rechazo de una importación parcial.
-- [ ] Generar el archivo de bloqueo con `npm install --package-lock-only` y ejecutar `npm ci`. Se espera una instalación reproducible. El modelo se descarga en la tarea 5.
-- [ ] Repetir `node --test tests/catalog.test.mjs`. Debe terminar con código 0. Comprobar que se conservan comas y ceros, se rechazan encabezados, medidas y códigos inválidos.
-- [ ] Revisar el cambio y guardarlo en Git.
+- [x] Crear las carpetas con `mkdir -p src scripts data tests public eval docs`. Usar Node 22.14+ y revisar `git status --short` antes de iniciar.
+- [x] Guardar la prueba del anexo en `tests/catalog.test.mjs`.
+- [x] Ejecutar `node --test tests/catalog.test.mjs`. Debe fallar porque falta src/catalog.mjs.
+- [x] Verificar el lector en el commit fijado de Orbit API y registrar el origen. Si el hash difiere, detener la copia y revisar la revisión.
+- [x] Guardar el esquema y el adaptador del anexo. Probar el límite de filas y el rechazo de una importación parcial.
+- [x] Generar el archivo de bloqueo con `npm install --package-lock-only` y ejecutar `npm ci`. Se espera una instalación reproducible. El modelo se descarga en la tarea 5.
+- [x] Repetir `node --test tests/catalog.test.mjs`. Debe terminar con código 0. Comprobar que se conservan comas y ceros, se rechazan encabezados, medidas y códigos inválidos.
+- [x] Revisar el cambio y guardarlo en Git.
 
 ```sh
 git add tests/catalog.test.mjs package.json package-lock.json .gitignore src/read-csv.mjs src/catalog.mjs docs/origen.md
@@ -84,14 +84,14 @@ git diff --cached --check && git commit -m "feat: valida el catálogo de capacit
 
 **Prueba** `tests/data.test.mjs` · [Prueba y código de la tarea 2](2026-12-20-repuesto-correcto-anexo.md#tarea-2)
 
-- [ ] Guardar la prueba del anexo en `tests/data.test.mjs`.
-- [ ] Ejecutar `node --test tests/data.test.mjs`. Debe fallar porque no existe data/demo.csv.
-- [ ] Guardar los grupos y las variantes sintéticas del anexo. Confirmar que los tres primeros artículos reproducen el ejemplo del diseño.
-- [ ] Generar los archivos con `node scripts/fixtures.mjs` una sola vez. Revisar las 50 etiquetas contra el CSV antes de congelarlas. Pedir una segunda lectura humana antes de usar los datos para una decisión comercial.
-- [ ] Ejecutar el comando de sellado del anexo. A partir de aquí, desarrollar con casos propios y sin abrir la clave. La reserva es reproducible y visible en Git, así que la evidencia será exploratoria.
-- [ ] Verificar `shasum -a 256 -c eval/manifest.sha256`. Esperar tres líneas con `OK`. Un cambio exige una nueva versión de la reserva y resultados separados.
-- [ ] Repetir `node --test tests/data.test.mjs`. Debe terminar con código 0. Comprobar que 100 SKU únicos, 50 IDs únicos, 40 objetivos válidos y diez incompatibilidades justificadas.
-- [ ] Revisar el cambio y guardarlo en Git.
+- [x] Guardar la prueba del anexo en `tests/data.test.mjs`.
+- [x] Ejecutar `node --test tests/data.test.mjs`. Debe fallar porque no existe data/demo.csv.
+- [x] Guardar los grupos y las variantes sintéticas del anexo. Confirmar que los tres primeros artículos reproducen el ejemplo del diseño.
+- [x] Generar los archivos con `node scripts/fixtures.mjs` una sola vez. Revisar las 50 etiquetas contra el CSV antes de congelarlas.
+- [x] Ejecutar el comando de sellado del anexo. A partir de aquí, desarrollar con casos propios y sin abrir la clave. La reserva es reproducible y visible en Git, así que la evidencia será exploratoria.
+- [x] Verificar `shasum -a 256 -c eval/manifest.sha256`. Esperar tres líneas con `OK`. Un cambio exige una nueva versión de la reserva y resultados separados.
+- [x] Repetir `node --test tests/data.test.mjs`. Debe terminar con código 0. Comprobar que 100 SKU únicos, 50 IDs únicos, 40 objetivos válidos y diez incompatibilidades justificadas.
+- [x] Revisar el cambio y guardarlo en Git.
 
 ```sh
 git add tests/data.test.mjs scripts/fixtures.mjs data/demo.csv eval/questions.json eval/key.json eval/manifest.sha256
@@ -104,14 +104,14 @@ git diff --cached --check && git commit -m "test: separa catálogo, consultas y 
 
 **Prueba** `tests/filter.test.mjs` · [Prueba y código de la tarea 3](2026-12-20-repuesto-correcto-anexo.md#tarea-3)
 
-- [ ] Guardar la prueba del anexo en `tests/filter.test.mjs`.
-- [ ] Ejecutar `node --test tests/filter.test.mjs`. Debe fallar porque falta src/filter.mjs.
-- [ ] Usar las tres filas de desarrollo del diseño. Añadir dos consultas con voltajes incompatibles y una unidad ajena a la familia.
-- [ ] Separar código, capacidad y voltaje. Restringir la abreviatura sin unidad al patrón aprobado y rechazar residuos numéricos.
-- [ ] Aplicar filtros por igualdad. Verificar que el orden de los sumandos de una capacidad doble se conserva.
-- [ ] Comprobar la vía directa de código, la petición de datos y el límite de tres en búsquedas sin descriptor.
-- [ ] Repetir `node --test tests/filter.test.mjs`. Debe terminar con código 0. Comprobar que cada entrada devuelve el estado esperado y ninguna ambigüedad conserva tarjetas.
-- [ ] Revisar el cambio y guardarlo en Git.
+- [x] Guardar la prueba del anexo en `tests/filter.test.mjs`.
+- [x] Ejecutar `node --test tests/filter.test.mjs`. Debe fallar porque falta src/filter.mjs.
+- [x] Usar las tres filas de desarrollo del diseño. Añadir dos consultas con voltajes incompatibles y una unidad ajena a la familia.
+- [x] Separar código, capacidad y voltaje. Restringir la abreviatura sin unidad al patrón aprobado y rechazar residuos numéricos.
+- [x] Aplicar filtros por igualdad. Verificar que el orden de los sumandos de una capacidad doble se conserva.
+- [x] Comprobar la vía directa de código, la petición de datos y el límite de tres en búsquedas sin descriptor.
+- [x] Repetir `node --test tests/filter.test.mjs`. Debe terminar con código 0. Comprobar que cada entrada devuelve el estado esperado y ninguna ambigüedad conserva tarjetas.
+- [x] Revisar el cambio y guardarlo en Git.
 
 ```sh
 git add tests/filter.test.mjs src/filter.mjs
@@ -124,14 +124,14 @@ git diff --cached --check && git commit -m "feat: preserva referencias y capacid
 
 **Prueba** `tests/search.test.mjs` · [Prueba y código de la tarea 4](2026-12-20-repuesto-correcto-anexo.md#tarea-4)
 
-- [ ] Guardar la prueba del anexo en `tests/search.test.mjs`.
-- [ ] Ejecutar `node --test tests/search.test.mjs`. Debe fallar porque falta src/search.mjs.
-- [ ] Ejecutar primero un doble de embeddings determinista. Mantenerlo dentro de las pruebas.
-- [ ] Aplicar Dice a conjuntos de palabras. En el segundo método normalizar cada término con el léxico de desarrollo.
-- [ ] Combinar ambas señales en el híbrido. Registrar el motivo por fila y rechazar vectores defectuosos.
-- [ ] Comprobar en desarrollo consultas informales y ausencias. Antes de la tarea 8 fijar los parámetros elegidos en Git. No optimizar contra la reserva.
-- [ ] Repetir `node --test tests/search.test.mjs`. Debe terminar con código 0. Comprobar que el espía solo ve filas elegibles, las listas tienen hasta tres elementos y el empate respeta el SKU.
-- [ ] Revisar el cambio y guardarlo en Git.
+- [x] Guardar la prueba del anexo en `tests/search.test.mjs`.
+- [x] Ejecutar `node --test tests/search.test.mjs`. Debe fallar porque falta src/search.mjs.
+- [x] Ejecutar primero un doble de embeddings determinista. Mantenerlo dentro de las pruebas.
+- [x] Aplicar Dice a conjuntos de palabras. En el segundo método normalizar cada término con el léxico de desarrollo.
+- [x] Combinar ambas señales en el híbrido. Registrar el motivo por fila y rechazar vectores defectuosos.
+- [x] Comprobar en desarrollo consultas informales y ausencias. Antes de la tarea 8 fijar los parámetros elegidos en Git. No optimizar contra la reserva.
+- [x] Repetir `node --test tests/search.test.mjs`. Debe terminar con código 0. Comprobar que el espía solo ve filas elegibles, las listas tienen hasta tres elementos y el empate respeta el SKU.
+- [x] Revisar el cambio y guardarlo en Git.
 
 ```sh
 git add tests/search.test.mjs src/search.mjs
@@ -144,14 +144,14 @@ git diff --cached --check && git commit -m "feat: compara recuperación literal,
 
 **Prueba** `tests/model.test.mjs` · [Prueba y código de la tarea 5](2026-12-20-repuesto-correcto-anexo.md#tarea-5)
 
-- [ ] Guardar la prueba del anexo en `tests/model.test.mjs`.
-- [ ] Ejecutar `node --test tests/model.test.mjs`. Debe fallar porque falta src/model.mjs.
-- [ ] Fijar la [revisión de los pesos ONNX](https://huggingface.co/Xenova/multilingual-e5-small/commit/761b726dd34fb83930e26aab4e9ac3899aa1fa78). Adaptar la inicialización de `speech.mjs` de Alcance Voz a extracción de características.
-- [ ] Ejecutar `node tests/offline.mjs` sin pesos en una instalación limpia. Esperar error local, sin descarga.
-- [ ] Ejecutar `npm run model` con red una vez. Esperar `E5 preparado`. Desconectar la red y ejecutar `node tests/offline.mjs`. Debe imprimir `384` y terminar correctamente. Si falla el negativo de desarrollo, comparar los cosenos, ajustar `minCos` y repetir hasta excluirlo sin perder los cuatro primeros puestos correctos.
-- [ ] Medir arranque y búsquedas por separado. Si falla la carga, dejar habilitados los dos modos léxicos. Nunca sustituir el vector real en el informe.
-- [ ] Repetir `node --test tests/model.test.mjs`. Debe terminar con código 0. Comprobar que el cargador simulado se recupera tras un fallo y reutiliza el modelo.
-- [ ] Revisar el cambio y guardarlo en Git.
+- [x] Guardar la prueba del anexo en `tests/model.test.mjs`.
+- [x] Ejecutar `node --test tests/model.test.mjs`. Debe fallar porque falta src/model.mjs.
+- [x] Fijar la [revisión de los pesos ONNX](https://huggingface.co/Xenova/multilingual-e5-small/commit/761b726dd34fb83930e26aab4e9ac3899aa1fa78). Adaptar la inicialización de `speech.mjs` de Alcance Voz a extracción de características.
+- [x] Ejecutar `node tests/offline.mjs` sin pesos en una instalación limpia. Esperar error local, sin descarga.
+- [x] Ejecutar `npm run model` con red una vez. Esperar `E5 preparado`. Desconectar la red y ejecutar `node tests/offline.mjs`. Debe imprimir `384` y terminar correctamente. Si falla el negativo de desarrollo, comparar los cosenos, ajustar `minCos` y repetir hasta excluirlo sin perder los cuatro primeros puestos correctos.
+- [x] Medir arranque y búsquedas por separado. Si falla la carga, dejar habilitados los dos modos léxicos. Nunca sustituir el vector real en el informe.
+- [x] Repetir `node --test tests/model.test.mjs`. Debe terminar con código 0. Comprobar que el cargador simulado se recupera tras un fallo y reutiliza el modelo.
+- [x] Revisar el cambio y guardarlo en Git.
 
 ```sh
 git add tests/model.test.mjs src/model.mjs scripts/model.mjs tests/offline.mjs
@@ -164,13 +164,13 @@ git diff --cached --check && git commit -m "feat: prepara E5 local con revisión
 
 **Prueba** `tests/server.test.mjs` · [Prueba y código de la tarea 6](2026-12-20-repuesto-correcto-anexo.md#tarea-6)
 
-- [ ] Guardar la prueba del anexo en `tests/server.test.mjs`.
-- [ ] Ejecutar `node --test tests/server.test.mjs`. Debe fallar porque falta server.mjs.
-- [ ] Tomar la lista cerrada de rutas de Pliego al Día y añadir `POST /api/search`. Mantener la escucha exclusiva en `127.0.0.1`.
-- [ ] Limitar archivo y consulta. Rechazar un origen externo, JSON inválido y rutas que expongan la clave.
-- [ ] Inyectar un modelo ausente en la prueba y exigir un aviso explícito para el híbrido. Verificar que el método informado coincide con el solicitado.
-- [ ] Repetir `node --test tests/server.test.mjs`. Debe terminar con código 0. Comprobar que respuestas 200, 400, 403, 404, 413 y 503 según el caso.
-- [ ] Revisar el cambio y guardarlo en Git.
+- [x] Guardar la prueba del anexo en `tests/server.test.mjs`.
+- [x] Ejecutar `node --test tests/server.test.mjs`. Debe fallar porque falta server.mjs.
+- [x] Tomar la lista cerrada de rutas de Pliego al Día y añadir `POST /api/search`. Mantener la escucha exclusiva en `127.0.0.1`.
+- [x] Limitar archivo y consulta. Rechazar un origen externo, JSON inválido y rutas que expongan la clave.
+- [x] Inyectar un modelo ausente en la prueba y exigir un aviso explícito para el híbrido. Verificar que el método informado coincide con el solicitado.
+- [x] Repetir `node --test tests/server.test.mjs`. Debe terminar con código 0. Comprobar que respuestas 200, 400, 403, 404, 413 y 503 según el caso.
+- [x] Revisar el cambio y guardarlo en Git.
 
 ```sh
 git add tests/server.test.mjs server.mjs
@@ -183,14 +183,14 @@ git diff --cached --check && git commit -m "feat: sirve catálogo y búsqueda po
 
 **Prueba** `tests/browser.mjs` · [Prueba y código de la tarea 7](2026-12-20-repuesto-correcto-anexo.md#tarea-7)
 
-- [ ] Ejecutar `npx playwright install chromium` una vez para preparar el navegador.
-- [ ] Guardar la prueba del anexo en `tests/browser.mjs`.
-- [ ] Ejecutar `npm run test:ui`. Debe fallar porque la página todavía no ofrece el campo de consulta.
-- [ ] Construir una pantalla con CSV de ejemplo, carga local, método, pregunta y lista de resultados. Mostrar siempre los atributos y el registro de origen.
-- [ ] Aplicar el contador de generación y cancelación de Pliego al Día. Simular una respuesta que llega después de modificar la consulta.
-- [ ] Verificar a 1360 y 390 px la búsqueda simple, la doble, la aclaración, el conflicto y el CSV inválido. Comprobar el recorrido híbrido real en la tarea 9.
-- [ ] Repetir `npm run test:ui`. Debe terminar con código 0. Comprobar que los dos tamaños muestran las referencias correctas y limpian fichas antiguas, sin tráfico externo.
-- [ ] Revisar el cambio y guardarlo en Git.
+- [x] Ejecutar `npx playwright install chromium` una vez para preparar el navegador.
+- [x] Guardar la prueba del anexo en `tests/browser.mjs`.
+- [x] Ejecutar `npm run test:ui`. Debe fallar porque la página todavía no ofrece el campo de consulta.
+- [x] Construir una pantalla con CSV de ejemplo, carga local, método, pregunta y lista de resultados. Mostrar siempre los atributos y el registro de origen.
+- [x] Aplicar el contador de generación y cancelación de Pliego al Día. Simular una respuesta que llega después de modificar la consulta.
+- [x] Verificar a 1360 y 390 px la búsqueda simple, la doble, la aclaración, el conflicto y el CSV inválido. Comprobar el recorrido híbrido real en la tarea 9.
+- [x] Repetir `npm run test:ui`. Debe terminar con código 0. Comprobar que los dos tamaños muestran las referencias correctas y limpian fichas antiguas, sin tráfico externo.
+- [x] Revisar el cambio y guardarlo en Git.
 
 ```sh
 git add tests/browser.mjs public/index.html public/style.css public/app.mjs
@@ -203,14 +203,14 @@ git diff --cached --check && git commit -m "feat: muestra evidencia y dudas en e
 
 **Prueba** `tests/gate.test.mjs` · [Prueba y código de la tarea 8](2026-12-20-repuesto-correcto-anexo.md#tarea-8)
 
-- [ ] Guardar la prueba del anexo en `tests/gate.test.mjs`.
-- [ ] Ejecutar `node --test tests/gate.test.mjs`. Debe fallar porque falta src/gate.mjs.
-- [ ] Crear un conjunto de control independiente de la reserva. Construir el borde exacto de 36 aciertos frente a 32.
-- [ ] Adaptar los estados de Orbit Eval. Salida `0` si cumple, `1` si no alcanza los criterios o hay errores críticos y `2` si la evidencia está incompleta o dañada.
-- [ ] Inyectar la fila de 370 V en el tercer puesto de una búsqueda de 440 V. Comprobar que el fallo queda identificado por método, ID y posición.
-- [ ] Ensayar un ID duplicado, una respuesta omitida, una aclaración en un negativo, un acierto menos y una mejora neta insuficiente.
-- [ ] Repetir `node --test tests/gate.test.mjs`. Debe terminar con código 0. Comprobar que se distinguen éxito, bloqueo e informe inválido incluso cuando el primer candidato es correcto.
-- [ ] Revisar el cambio y guardarlo en Git.
+- [x] Guardar la prueba del anexo en `tests/gate.test.mjs`.
+- [x] Ejecutar `node --test tests/gate.test.mjs`. Debe fallar porque falta src/gate.mjs.
+- [x] Crear un conjunto de control independiente de la reserva. Construir el borde exacto de 36 aciertos frente a 32.
+- [x] Adaptar los estados de Orbit Eval. Salida `0` si cumple, `1` si no alcanza los criterios o hay errores críticos y `2` si la evidencia está incompleta o dañada.
+- [x] Inyectar la fila de 370 V en el tercer puesto de una búsqueda de 440 V. Comprobar que el fallo queda identificado por método, ID y posición.
+- [x] Ensayar un ID duplicado, una respuesta omitida, una aclaración en un negativo, un acierto menos y una mejora neta insuficiente.
+- [x] Repetir `node --test tests/gate.test.mjs`. Debe terminar con código 0. Comprobar que se distinguen éxito, bloqueo e informe inválido incluso cuando el primer candidato es correcto.
+- [x] Revisar el cambio y guardarlo en Git.
 
 ```sh
 git add tests/gate.test.mjs src/gate.mjs
@@ -223,21 +223,21 @@ git diff --cached --check && git commit -m "test: exige evidencia por posición,
 
 **Prueba** `tests/acceptance.test.mjs` · [Prueba y código de la tarea 9](2026-12-20-repuesto-correcto-anexo.md#tarea-9)
 
-- [ ] Guardar la prueba del anexo en `tests/acceptance.test.mjs`.
-- [ ] Ejecutar `node --test tests/acceptance.test.mjs`. Debe fallar porque falta scripts/check.mjs.
-- [ ] Ejecutar `mkdir -p .github/workflows` y guardar los dos README, el ejecutor y el flujo localmente. El flujo rápido usa pruebas sin modelo. No anuncia bloqueos remotos.
-- [ ] Ejecutar `npm test && npm run test:ui && node tests/offline.mjs`. Detener la medición si cualquiera falla. Arrancar `npm start` y abrir `http://127.0.0.1:4320` en el navegador y realizar el guion de 90 segundos con el modelo real.
-- [ ] Guardar primero el ejecutor con `git add scripts/check.mjs tests/acceptance.test.mjs README.md README.en.md .github/workflows/check.yml && git commit -m "test: prepara la aceptación local con E5"`. Después lanzar `npm run check`. Registrar versión, entorno y duración de preparación. Distinguir resultado técnico 0 o 1 de entrada inválida 2. Si sale 2, reparar el entorno sin cambiar las etiquetas y repetir.
-- [ ] Revisar `runs/result.json` frente al CSV. Comprobar en `docs/aceptacion.md` el ejemplo medido de cercanía vectorial. Añadir las observaciones de la demo con SKU esperado y observado. Distinguir el empate inducido en texto limpio de una confusión en resultados reales. Confirmar que la tabla tiene tres filas y revisar pérdidas frente al diccionario.
-- [ ] Repetir `node --test tests/acceptance.test.mjs`. Debe terminar con código 0. Comprobar que una reserva inexistente produce salida 2 y las guías contienen los comandos locales.
-- [ ] Revisar el cambio y guardarlo en Git.
+- [x] Guardar la prueba del anexo en `tests/acceptance.test.mjs`.
+- [x] Ejecutar `node --test tests/acceptance.test.mjs`. Debe fallar porque falta scripts/check.mjs.
+- [x] Ejecutar `mkdir -p .github/workflows` y guardar los dos README, el ejecutor y el flujo localmente. El flujo rápido usa pruebas sin modelo. No anuncia bloqueos remotos.
+- [x] Ejecutar `npm test && npm run test:ui && node tests/offline.mjs`. Detener la medición si cualquiera falla. Arrancar `npm start` y abrir `http://127.0.0.1:4320` en el navegador y realizar el guion de 90 segundos con el modelo real.
+- [x] Guardar primero el ejecutor con `git add scripts/check.mjs tests/acceptance.test.mjs README.md README.en.md .github/workflows/check.yml && git commit -m "test: prepara la aceptación local con E5"`. Después lanzar `npm run check`. Registrar versión, entorno y duración de preparación. Distinguir resultado técnico 0 o 1 de entrada inválida 2. Si sale 2, reparar el entorno sin cambiar las etiquetas y repetir.
+- [x] Revisar `runs/result.json` frente al CSV. Comprobar en `docs/aceptacion.md` el ejemplo medido de cercanía vectorial. Añadir las observaciones de la demo con SKU esperado y observado. Distinguir el empate inducido en texto limpio de una confusión en resultados reales. Confirmar que la tabla tiene tres filas y revisar pérdidas frente al diccionario.
+- [x] Repetir `node --test tests/acceptance.test.mjs`. Debe terminar con código 0. Comprobar que una reserva inexistente produce salida 2 y las guías contienen los comandos locales.
+- [x] Revisar el cambio y guardarlo en Git.
 
 ```sh
 git add tests/acceptance.test.mjs scripts/check.mjs README.md README.en.md docs/aceptacion.md .github/workflows/check.yml
 git diff --cached --check && git commit -m "docs: registra resultados medidos y decisión sobre la búsqueda híbrida"
 ```
 
-- [ ] Repetir la instalación en una copia local limpia y comparar IDs y métricas de recuperación. Si hay discrepancias, conservar los dos informes y explicar la diferencia antes de dar por concluida la evaluación.
+- [x] Repetir la instalación en una copia local limpia y comparar IDs y métricas de recuperación. Si hay discrepancias, conservar los dos informes y explicar la diferencia antes de dar por concluida la evaluación.
 
 ```sh
 copy=$(mktemp -d)
@@ -262,7 +262,8 @@ Para cada método, contar **falso bloqueo** cuando una positiva queda sin candid
 
 ### Cierre local
 
-- [ ] Comprobar `git status --short` y `git ls-files .models runs node_modules`. Ambas salidas deben estar vacías después del último commit.
-- [ ] Conservar el informe de aceptación con el commit evaluado y sus límites. Una nueva evaluación sobre los mismos datos tras ver los errores sirve para regresión. Para estimar generalización, preparar otra reserva.
-- [ ] Comprobar los README en ambos idiomas y registrar el recorrido de la demo. Reservar la publicación, la grabación pública y la protección de ramas para una autorización posterior.
+- [x] Comprobar `git status --short` y `git ls-files .models runs node_modules`. Ambas salidas deben estar vacías después del último commit.
+- [x] Conservar el informe de aceptación con el commit evaluado y sus límites. Una nueva evaluación sobre los mismos datos tras ver los errores sirve para regresión. Para estimar generalización, preparar otra reserva.
+- [x] Comprobar los README en ambos idiomas y registrar el recorrido de la demo. Reservar la publicación, la grabación pública y la protección de ramas para una autorización posterior.
+- [ ] Antes de una decisión comercial, pedir una segunda lectura humana de las etiquetas y preparar otra reserva.
 - [ ] Antes de integrar con Alcance, solicitar a un distribuidor un catálogo autorizado y medir en consultas equivalentes el tiempo hasta identificar la referencia correcta, los errores y las aclaraciones con y sin el buscador.
