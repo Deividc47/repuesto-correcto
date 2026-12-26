@@ -1,11 +1,13 @@
 {
   "name": "repuesto-correcto",
   "private": true,
+  "version": "1.0.0",
   "type": "module",
   "engines": {
     "node": ">=22.14.0"
   },
   "scripts": {
+    "build:web": "node web/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "model": "node scripts/model.mjs",
     "start": "node server.mjs",

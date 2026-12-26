@@ -1,0 +1,1 @@
+export const app=["repuesto-correcto", "Repuesto Correcto", "Encuentra la pieza correcta.", "Find the right part.", "Contrasta las especificaciones antes de recomendar una referencia del catálogo.", "Compare specifications before recommending a catalog item.", "M10 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14m5 12 6 6m-11-14v6m-3-3h6", "#006d68"]

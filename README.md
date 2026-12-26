@@ -1,5 +1,17 @@
 # Repuesto Correcto
 
+## Piloto web 1.0
+
+[Probar en español](https://repuesto-correcto-dc.vercel.app/?lang=es) · [English demo](https://repuesto-correcto-dc.vercel.app/?lang=en) · [Usar en el expediente de Orbi Suite](https://orbi-suite-dc.vercel.app/tools/repuesto-correcto/?lang=es)
+
+Busca «35 µF 440 V ovalado» y comprueba RC-0001 en el catálogo CSV. Una referencia contradictoria o sin medidas suficientes requiere revisión. La versión web usa filtros y sinónimos. El modelo semántico queda en local.
+
+Usa datos ficticios. Cada dominio guarda sus propios resultados en el navegador. Para reunir los seis resúmenes y descargar el expediente JSON, abre la herramienta dentro de Orbi Suite.
+
+Compila con Node.js 22.23.4, `npm ci` y `npm run build:web`. Publica únicamente `dist-web/`. Para comprobar las reglas, ejecuta `npm test`. La guía de abajo describe la instalación local completa.
+
+![Piloto web de Repuesto Correcto](docs/web-1-es.png)
+
 [![GitHub Actions](https://github.com/Deividc47/repuesto-correcto/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/repuesto-correcto/actions/workflows/check.yml)
 
 [English](README.en.md) · [Resultados](docs/aceptacion.md) · [Vista móvil](docs/movil.png) · [Catálogo de ejemplo](data/demo.csv)
