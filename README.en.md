@@ -1,5 +1,17 @@
 # Repuesto Correcto
 
+## Web pilot 1.0
+
+[Try in English](https://repuesto-correcto-dc.vercel.app/?lang=en) · [Demo en español](https://repuesto-correcto-dc.vercel.app/?lang=es) · [Open in the Orbi Suite service case](https://orbi-suite-dc.vercel.app/tools/repuesto-correcto/?lang=en)
+
+Search for “35 µF 440 V oval” and check RC-0001 in the CSV. Conflicting part numbers or missing ratings need review. The browser uses filters and synonyms. The semantic model remains local.
+
+Use fictional data. Each domain keeps its own results in the browser. To combine all six summaries and download the case as JSON, open the tool inside Orbi Suite.
+
+Build with Node.js 22.23.4, `npm ci` and `npm run build:web`. Deploy only `dist-web/`. Run `npm test` to verify the rules. The guide below covers the full local installation.
+
+<img src="docs/web-1-en.png" alt="Repuesto Correcto web pilot" width="340">
+
 [![GitHub Actions](https://github.com/Deividc47/repuesto-correcto/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/repuesto-correcto/actions/workflows/check.yml)
 
 [Español](README.md) · [Evaluation report](docs/aceptacion.md) · [Sample CSV](data/demo.csv) · [Mobile view](docs/movil.png)
